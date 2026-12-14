@@ -720,6 +720,7 @@ img { display: block; max-width: 100%; }
 .feature__item--aw { --card: var(--vermilion); --card-ink: var(--cream); --card-acc: var(--ink); }
 .feature__item--sa { --card: var(--indigo);    --card-ink: var(--cream); --card-acc: var(--saffron); }
 .feature__item--nx { --card: var(--saffron);   --card-ink: #141311;      --card-acc: var(--vermilion); }
+.feature__item--dd { --card: var(--teal);      --card-ink: var(--cream); --card-acc: var(--saffron); }
 .feature__text { display: flex; flex-direction: column; }
 .feature__n { color: inherit; opacity: 0.7; padding: 0; margin-bottom: clamp(16px, 3vh, 28px); }
 .feature__t { font-size: clamp(48px, 7.4vw, 120px); line-height: 0.9; letter-spacing: -0.055em; color: inherit; }
