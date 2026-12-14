@@ -178,6 +178,7 @@ img { display: block; max-width: 100%; }
   margin: 12px calc(-1 * var(--pad)) 20px;
   display: block;
   pointer-events: none;
+  opacity: 0.5;
 }
 
 /* ─────────────────────────── blocks ─────────────────────────── */
@@ -712,15 +713,13 @@ img { display: block; max-width: 100%; }
   display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: var(--gap);
   padding: clamp(26px, 4vw, 56px);
   border-radius: clamp(18px, 2vw, 30px);
-  background: var(--card); color: var(--card-ink);
-  --ill-ink: var(--card-ink); --ill-acc: var(--card-acc);
-  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--rule);
+  --ill-ink: var(--ink); --ill-acc: var(--accent);
+  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease), border-color 0.6s var(--ease);
 }
-.feature__item:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(20, 19, 17, 0.45); }
-.feature__item--aw { --card: var(--vermilion); --card-ink: var(--cream); --card-acc: var(--ink); }
-.feature__item--sa { --card: var(--indigo);    --card-ink: var(--cream); --card-acc: var(--saffron); }
-.feature__item--nx { --card: var(--saffron);   --card-ink: #141311;      --card-acc: var(--vermilion); }
-.feature__item--dd { --card: var(--teal);      --card-ink: var(--cream); --card-acc: var(--saffron); }
+.feature__item:hover { transform: translateY(-6px); border-color: rgba(20, 19, 17, 0.26); box-shadow: 0 24px 50px -34px rgba(20, 19, 17, 0.22); }
+/* Pass 1: tiles realigned to paper/ink/one-red. Per-tile colour accents removed for calm. */
 .feature__text { display: flex; flex-direction: column; }
 .feature__n { color: inherit; opacity: 0.7; padding: 0; margin-bottom: clamp(16px, 3vh, 28px); }
 .feature__t { font-size: clamp(48px, 7.4vw, 120px); line-height: 0.9; letter-spacing: -0.055em; color: inherit; }
@@ -739,21 +738,23 @@ img { display: block; max-width: 100%; }
 
 /* practice: a solid indigo band */
 .band {
-  --ink: var(--cream); --ink-2: rgba(246, 241, 230, 0.82); --ink-3: rgba(246, 241, 230, 0.6); --rule: rgba(246, 241, 230, 0.25);
-  background: var(--indigo); color: var(--ink);
+  background: var(--paper); color: var(--ink);
+  border-top: 1px solid var(--rule);
   margin-top: clamp(96px, 16vh, 180px);
   padding-top: clamp(56px, 9vh, 100px); padding-bottom: clamp(72px, 12vh, 140px);
 }
-.band .big-statement em { color: var(--saffron); }
+.band .big-statement em { color: var(--accent); }
 
 /* life: each interest is its own colour tile */
 .life { gap: clamp(12px, 1.6vw, 20px); }
 .life__item {
-  border-top: none; padding: clamp(22px, 2.6vw, 34px);
+  border: 1px solid var(--rule); padding: clamp(22px, 2.6vw, 34px);
   border-radius: clamp(16px, 1.8vw, 26px);
-  background: var(--tile); color: var(--tile-ink, var(--cream));
-  --ill-ink: var(--tile-ink, var(--cream)); --ill-acc: var(--tile-acc, var(--saffron));
+  background: transparent; color: var(--ink);
+  --ill-ink: var(--ink); --ill-acc: var(--accent);
+  transition: border-color 0.6s var(--ease);
 }
+.life__item:hover { border-color: rgba(20, 19, 17, 0.26); }
 .life__item .life__t { color: inherit; }
 .life__item:hover .life__t { color: inherit; }
 .life__item p.life__meta { color: inherit !important; opacity: 0.78; }
