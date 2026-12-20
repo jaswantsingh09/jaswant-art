@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Happy birthday, Ritika</title>
+<meta name="claude:search" content="A birthday scroll story for Ritika, nicknamed Damru. As you scroll, flowers grow in from every edge of a midnight sky until they fill the screen, then part like a curtain to reveal a sunlit garden where her cartoon portrait stands among the blooms. Short birthday lines follow her love of flowers, good food and sleep, ending at sunset with a cake, fireflies and her song playing. It works like an animated birthday card or storybook landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--night:#0d1630;--ink:#2b1631;--rose:#c2416b;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+html{overflow-x:clip}
+body{background:var(--night);color:#fff;font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,16px);color:#fff;transition:color .8s}
+body[data-tone=dark] .nav{color:var(--ink)}
+.mark{font:italic 500 28px/1 Fraunces,Georgia,serif;color:inherit;text-decoration:none;letter-spacing:-.01em}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{color:inherit;text-decoration:none;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;border-radius:999px;font-size:15px}
+.nav nav a:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
+
+#story{position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:0}
+#stage svg,#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage canvas{pointer-events:none}
+.chs{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh}
+
+.ch{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px max(6vw,16px) 64px}
+.ch[data-pos=center]{justify-content:center;text-align:center}
+.ch[data-pos=right]{justify-content:flex-end}
+.card{position:relative;isolation:isolate;max-width:31rem;padding:28px 30px;opacity:0;transform:translateY(34px);transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.in .card{opacity:1;transform:none}
+.card::before{content:"";position:absolute;inset:-48px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(13,22,48,.6),rgba(13,22,48,0))}
+.dark .card{color:var(--ink)}
+.dark .card::before{background:radial-gradient(closest-side,rgba(255,244,240,.82),rgba(255,244,240,0))}
+.light .card{text-shadow:0 1px 22px rgba(13,22,48,.6)}
+
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:300;line-height:1.05;margin:0 0 .3em;letter-spacing:-.02em}
+h1{font-size:clamp(46px,8.4vw,104px);font-style:italic}
+h2{font-size:clamp(34px,4.6vw,52px)}
+.say{font:italic 300 clamp(23px,2.7vw,33px)/1.35 Fraunces,Georgia,serif;margin:0}
+.sub{font-size:clamp(17px,1.6vw,20px);margin:0;opacity:.9}
+.hint{display:inline-flex;flex-direction:column;align-items:center;gap:10px;margin-top:44px;font-size:14px;opacity:.85}
+.hint i{width:1px;height:56px;background:linear-gradient(#fff,rgba(255,255,255,0));transform-origin:top;animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+.again{margin-top:26px;min-height:48px;padding:0 26px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:500 16px Jost,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(13,22,48,.25)}
+.again:hover{background:#ffe3ea}
+
+footer{background:var(--night);padding:56px max(6vw,16px) 44px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;position:relative;z-index:2}
+footer .mark{font-size:40px}
+footer p{margin:6px 0 0;color:#c9cfe4;font-size:15px;max-width:36rem}
+footer small{color:#9aa3c4;font-size:13px}
+
+/* a soft band behind the top bar so story lines never collide with it */
+.nav::before{content:"";position:absolute;inset:0 0 -24px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(13,22,48,.55),rgba(13,22,48,0));transition:opacity .8s}
+.nav::after{content:"";position:absolute;inset:0 0 -24px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(255,236,238,.85),rgba(255,236,238,0));opacity:0;transition:opacity .8s}
+body[data-tone=dark] .nav::before{opacity:0}
+body[data-tone=dark] .nav::after{opacity:1}
+.for{margin:0 0 14px;font-size:16px;opacity:.9}
+.card .again{margin-top:24px}
+
+.music{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:6;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font:500 15px Jost,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 26px rgba(13,22,48,.28)}
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:16px}
+.eq i{width:3px;height:100%;border-radius:2px;background:var(--rose);transform-origin:bottom;transform:scaleY(.35)}
+.music.on .eq i{animation:eq .9s ease-in-out infinite alternate}
+.music.on .eq i:nth-child(2){animation-delay:-.3s}.music.on .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+
+#memories{background:linear-gradient(#22305c,var(--night));padding:72px max(6vw,16px);text-align:center;position:relative;z-index:2}
+#memories h2{margin-bottom:28px}
+.polaroid{display:inline-block;margin:0;padding:12px 12px 0;background:#fff;border-radius:6px;transform:rotate(-1.5deg);box-shadow:0 24px 60px rgba(0,0,0,.4);max-width:min(100%,420px)}
+.polaroid video{display:block;width:100%;max-height:70vh;border-radius:3px;background:#000;cursor:pointer}
+.polaroid figcaption{font:italic 400 18px/1 Fraunces,Georgia,serif;color:var(--ink);padding:14px 0 16px}
+
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scale(.85,1.05)}to{transform:scale(1.05,.9)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
+#nearF{animation-duration:4.5s}
+@keyframes sway{from{transform:skewX(-1.6deg)}to{transform:skewX(1.6deg)}}
+.hair{transform-box:fill-box;transform-origin:72% 0;animation:hair 4.8s ease-in-out infinite alternate}
+@keyframes hair{from{transform:rotate(-2deg)}to{transform:rotate(2.5deg)}}
+.hem{transform-box:fill-box;transform-origin:50% 0;animation:hem 4.8s ease-in-out infinite alternate}
+@keyframes hem{from{transform:skewX(2deg)}to{transform:skewX(-2deg)}}
+.fly{animation:fly var(--d) ease-in-out infinite alternate}
+@keyframes fly{from{transform:translate(0,0);opacity:.15}to{transform:translate(var(--x),var(--y));opacity:1}}
+.cloud{animation:drift 70s linear infinite alternate}
+@keyframes drift{from{transform:translateX(-90px)}to{transform:translateX(90px)}}
+
+/* phones: story lines sit in the sky above her head, never over her */
+@media(max-width:700px){
+  .ch{padding:80px 18px 40px}
+  .ch[data-pos=left],.ch[data-pos=right]{justify-content:center;align-items:flex-start;text-align:center}
+  .card{padding:16px 10px}
+  .card::before{inset:-26px -18px}
+  .say{font-size:clamp(20px,5.6vw,24px)}
+  h2{font-size:clamp(28px,8vw,36px)}
+  .sub{font-size:17px}
+  .nav{padding:8px 12px}
+  .mark{font-size:24px}
+  .nav nav a{padding:0 10px;font-size:14px}
+  .sway{animation:none}
+  footer{padding:40px 18px calc(32px + env(safe-area-inset-bottom,0px))}
+  footer .mark{font-size:32px}
+}
+@media(max-width:350px){.nav nav a[href="#begin"]{display:none}}
+/* phones held sideways */
+@media(max-height:520px) and (orientation:landscape){
+  .ch{padding:60px max(5vw,16px) 20px}
+  h1{font-size:clamp(38px,11vh,72px)}
+  .card .again{margin-top:12px}
+  h2{font-size:clamp(26px,7vh,40px)}
+  .say{font-size:clamp(18px,4.8vh,24px)}
+  .hint{margin-top:12px}
+  .hint i{height:32px}
+  .card{max-width:24rem;padding:14px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card{opacity:1;transform:none;transition:none}
+  .sway,.hair,.hem,.fly,.cloud,.hint i,.flame,.music.on .eq i{animation:none}
+}
+</style>
+</head>
+<body data-tone="light">
+
+<header class="nav">
+  <a class="mark" href="#top">Bloom</a>
+  <nav aria-label="Story">
+    <a href="#begin">The story</a>
+    <a href="#garden">The garden</a>
+  </nav>
+</header>
+
+<main id="story">
+  <div id="stage" aria-hidden="true">
+    <svg id="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop id="s0" offset="0" stop-color="#0d1630"/><stop id="s1" offset=".55" stop-color="#1f2f55"/><stop id="s2" offset="1" stop-color="#8a5a78"/>
+        </linearGradient>
+        <radialGradient id="sunG"><stop offset="0" stop-color="#fffaf0"/><stop offset=".3" stop-color="#ffe7ad"/><stop offset=".55" stop-color="#ffd59e" stop-opacity=".5"/><stop offset="1" stop-color="#ffc4a0" stop-opacity="0"/></radialGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#fffbd0"/><stop offset=".35" stop-color="#ffe680" stop-opacity=".8"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+        <radialGradient id="ctr" cx=".4" cy=".35"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#d48a2a"/></radialGradient>
+        <radialGradient id="halo"><stop offset="0" stop-color="#fff8f0" stop-opacity=".8"/><stop offset=".6" stop-color="#fff0ea" stop-opacity=".25"/><stop offset="1" stop-color="#fff0ea" stop-opacity="0"/></radialGradient>
+        <linearGradient id="dress" x1="0" x2="1"><stop offset="0" stop-color="#e9a3b8"/><stop offset=".55" stop-color="#fbd9e1"/><stop offset="1" stop-color="#fff6f3"/></linearGradient>
+        <linearGradient id="hairG" x1="0" x2="1"><stop offset="0" stop-color="#22101d"/><stop offset="1" stop-color="#5c2f47"/></linearGradient>
+        <linearGradient id="leaf" x1="0" x2="1"><stop offset="0" stop-color="#2f6b40"/><stop offset="1" stop-color="#86c46f"/></linearGradient>
+        <linearGradient id="farH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3bfd0"/><stop offset="1" stop-color="#e6a7c0"/></linearGradient>
+        <linearGradient id="midH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9dca2"/><stop offset="1" stop-color="#8fc285"/></linearGradient>
+        <linearGradient id="nearH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb06a"/><stop offset="1" stop-color="#3f7d4a"/></linearGradient>
+      </defs>
+
+      <rect width="1600" height="1000" fill="url(#sky)"/>
+      <circle id="sun" cx="1080" cy="820" r="210" fill="url(#sunG)"/>
+      <g id="clouds" opacity="0">
+        <g class="cloud" fill="#fff" opacity=".75"><ellipse cx="330" cy="210" rx="120" ry="34"/><ellipse cx="390" cy="186" rx="70" ry="40"/><ellipse cx="290" cy="196" rx="54" ry="30"/></g>
+        <g class="cloud" fill="#fff" opacity=".6" style="animation-duration:90s"><ellipse cx="1290" cy="150" rx="140" ry="30"/><ellipse cx="1340" cy="128" rx="74" ry="36"/></g>
+      </g>
+
+      <g id="world">
+        <path d="M0 690C200 640 420 600 640 640C860 680 1050 590 1280 620C1420 640 1520 660 1600 650V1000H0Z" fill="url(#farH)"/>
+        <g id="farF" class="sway"></g>
+        <path d="M0 760C240 720 520 700 800 730C1080 760 1320 700 1600 730V1000H0Z" fill="url(#midH)"/>
+        <g id="midF" class="sway" style="animation-duration:5.5s"></g>
+
+        <g id="girl" opacity="0">
+          <circle cx="800" cy="560" r="300" fill="url(#halo)"/>
+          <ellipse cx="800" cy="862" rx="150" ry="18" fill="#2a4a2e" opacity=".2"/>
+          <image href="ritika.webp" x="711" y="300" width="179" height="600" preserveAspectRatio="xMidYMax meet"/>
+        </g>
+
+        <path d="M0 860C300 832 600 842 800 852C1050 864 1300 830 1600 850V1000H0Z" fill="url(#nearH)"/>
+        <g id="nearF" class="sway"></g>
+        <!-- her birthday cake, set down in the flowers at sunset -->
+        <g id="cake" opacity="0">
+          <circle cx="960" cy="880" r="90" fill="url(#glow)" opacity=".45"/>
+          <ellipse cx="962" cy="964" rx="74" ry="13" fill="#1f3a26" opacity=".3"/>
+          <ellipse cx="960" cy="955" rx="64" ry="13" fill="#fff"/>
+          <path d="M915 900V950A45 10 0 0 0 1005 950V900Z" fill="#f7c6d3"/>
+          <path d="M915 900V950A45 10 0 0 0 936 958.8V908.8A45 10 0 0 1 915 900Z" fill="#e39bb1"/>
+          <path d="M915 930A45 10 0 0 0 1005 930" stroke="#c2416b" stroke-width="4" fill="none"/>
+          <ellipse cx="960" cy="900" rx="45" ry="10" fill="#fff4f7"/>
+          <path d="M915 901q6 14 12 1q6 16 12 2q6 12 12 2q6 16 12 1q6 12 12 0q6 16 12 -1q6 12 12 -3q3 6 6 -3" fill="#fff4f7"/>
+          <circle cx="934" cy="897" r="4" fill="#d6336c"/><circle cx="988" cy="898" r="4" fill="#d6336c"/><circle cx="961" cy="906" r="4" fill="#d6336c"/>
+          <rect x="943" y="868" width="5" height="30" rx="2" fill="#ffd166"/>
+          <rect x="958" y="864" width="5" height="34" rx="2" fill="#c77dff"/>
+          <rect x="973" y="868" width="5" height="30" rx="2" fill="#ff8fab"/>
+          <circle cx="960.5" cy="854" r="26" fill="url(#glow)" opacity=".8"/>
+          <path class="flame" d="M945.5 867c-4-4-3-9 0-14c3 5 4 10 0 14Z" fill="#ffb703"/>
+          <path class="flame" d="M960.5 863c-4-4-3-9 0-14c3 5 4 10 0 14Z" fill="#ffb703" style="animation-delay:-.2s"/>
+          <path class="flame" d="M975.5 867c-4-4-3-9 0-14c3 5 4 10 0 14Z" fill="#ffb703" style="animation-delay:-.35s"/>
+        </g>
+      </g>
+
+      <rect id="shade" width="1600" height="1000" fill="#0d1630" opacity=".62"/>
+      <g id="stars"></g>
+      <g id="flies" opacity="0"></g>
+      <g id="bud">
+        <circle cx="800" cy="860" r="120" fill="url(#glow)" opacity=".55"/>
+        <path d="M800 1000Q792 930 800 868" stroke="#5aa060" stroke-width="5" fill="none"/>
+        <path d="M798 930C770 918 758 900 760 884C784 890 796 906 798 930Z" fill="url(#leaf)"/>
+        <path d="M800 872C786 860 786 836 800 822C814 836 814 860 800 872Z" fill="#f06595"/>
+        <path d="M800 870C792 858 793 842 800 832C807 842 808 858 800 870Z" fill="#ffc2d1"/>
+      </g>
+      <g id="curtain"></g>
+    </svg>
+    <canvas id="petals"></canvas>
+  </div>
+
+  <div class="chs">
+    <section class="ch light" id="top" data-pos="center">
+      <div class="card">
+        <p class="for">For Damru, on her birthday</p>
+        <h1>Happy birthday, Ritika</h1>
+        <p class="sub">A little story that blooms as you scroll.</p>
+        <button class="again" id="start" type="button">Play her song and begin</button>
+        <div class="hint">Scroll slowly<i></i></div>
+      </div>
+    </section>
+    <section class="ch light" id="begin" data-pos="left">
+      <div class="card"><p class="say">Every garden starts in the dark. This one began with a single seed, planted for someone who deserves a whole world of flowers.</p></div>
+    </section>
+    <section class="ch light" data-pos="right">
+      <div class="card"><p class="say">Then the flowers came, one brave stem at a time, racing each other to be the first to wish her happy birthday.</p></div>
+    </section>
+    <section class="ch light" data-pos="center">
+      <div class="card"><p class="say">Hold still, Damru. Something is opening.</p></div>
+    </section>
+    <section class="ch dark" id="garden" data-pos="left">
+      <div class="card">
+        <h2>And in the middle of it all, there you are.</h2>
+        <p class="sub">Ritika. The flower lover. More beautiful than every bloom in this garden, and every one of them knows it.</p>
+      </div>
+    </section>
+    <section class="ch dark" data-pos="right">
+      <div class="card"><p class="say">You love good food, long sleeps and every flower that ever leaned toward the sun. Today, the sun leans toward you.</p></div>
+    </section>
+    <section class="ch light" data-pos="left">
+      <div class="card"><p class="say">So eat the best cake, sleep in as long as you like, and let today be soft and slow and entirely yours.</p></div>
+    </section>
+    <section class="ch light" data-pos="center">
+      <div class="card">
+        <h2>Happy birthday, Damru.</h2>
+        <p class="sub">May this year bloom for you, petal by petal.</p>
+        <button class="again" id="again" type="button">Back to the seed</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<section id="memories" hidden>
+  <h2>A few moments of you</h2>
+  <figure class="polaroid">
+    <video id="vid" src="ritika.mp4" playsinline muted loop preload="metadata"></video>
+    <figcaption>Tap for sound</figcaption>
+  </figure>
+</section>
+
+<footer>
+  <div>
+    <a class="mark" href="#top" style="color:#fff">Bloom</a>
+    <p>Made for Ritika, on her birthday. With love, and a lot of flowers.</p>
+  </div>
+</footer>
+
+<button class="music" id="music" type="button" aria-pressed="false">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="mlab">Play Tuu</span>
+</button>
+<input id="pick" type="file" accept="audio/*" hidden>
+<audio id="song" src="tuu.mp3" loop preload="none"></audio>
+
+<script>
+{
+const NS = 'http://www.w3.org/2000/svg', W = 1600, H = 1000, CX = 800, CY = 520;
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2;
+const back = t => { const c = 1.5; return 1 + (c + 1) * ((t - 1) ** 3) + c * ((t - 1) ** 2); };
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+const seg = (p, k, f) => {
+  if (p <= k[0][0]) return k[0][1];
+  for (let i = 1; i < k.length; i++) if (p <= k[i][0]) return f(k[i - 1][1], k[i][1], ease((p - k[i - 1][0]) / (k[i][0] - k[i - 1][0])));
+  return k[k.length - 1][1];
+};
+const col = (p, k) => seg(p, k, mix);
+const num = (p, k) => seg(p, k, (a, b, t) => a + (b - a) * t);
+let seed = 11;
+const rnd = (a = 0, b = 1) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * (seed - 1) / 2147483646; };
+const pick = a => a[Math.floor(rnd(0, a.length))];
+
+/* petal geometry: n petals of length L, half-width w, rotated by o degrees, as one path */
+function petals(n, L, w, o) {
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const a = (o + i * 360 / n) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    const R = (x, y) => `${(x * c - y * s).toFixed(1)} ${(x * s + y * c).toFixed(1)}`;
+    d += `M0 0C${R(w * .9, -L * .25)} ${R(w * .75, -L * .95)} ${R(0, -L)}C${R(-w * .75, -L * .95)} ${R(-w * .9, -L * .25)} 0 0Z`;
+  }
+  return d;
+}
+
+/* gradients for every flower colour: deep at the heart, light at the tips */
+const CUR = ['#d6336c', '#f06595', '#ff8fab', '#ffc2d1', '#c77dff', '#ffb38a', '#e64980', '#fcc2d7', '#ffe0e9'];
+const MED = ['#e2557a', '#f7a8c0', '#ffb38a', '#b48ee0', '#fff3f5', '#ffd166', '#ff8fab'];
+const defs = $('#scene defs');
+const grad = (id, c) => `<radialGradient id="${id}"><stop offset="0" stop-color="${mix(c, '#4a0d2a', .5)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${mix(c, '#ffffff', .45)}"/></radialGradient>`;
+defs.insertAdjacentHTML('beforeend', CUR.map((c, i) => grad('gc' + i, c)).join('') + MED.map((c, i) => grad('gm' + i, c)).join(''));
+
+function bloom(r, g, kind) {
+  const L = kind ? [[8, r, r * .62, 0], [8, r * .72, r * .5, 22], [6, r * .46, r * .36, 8]] : [[16, r, r * .17, 0], [16, r * .78, r * .15, 11]];
+  return `<circle cx="${(r * .1).toFixed(1)}" cy="${(r * .12).toFixed(1)}" r="${(r * .9).toFixed(1)}" fill="#0a0f22" opacity=".3"/>` +
+    L.map(([n, l, w, o]) => `<path d="${petals(n, l, w, o)}" fill="url(#${g})" stroke="#4a0d2a" stroke-opacity=".2" stroke-width="1.4"/>`).join('') +
+    `<circle r="${(r * (kind ? .13 : .2)).toFixed(1)}" fill="url(#ctr)"/>`;
+}
+
+/* stars */
+let s = '';
+for (let i = 0; i < 110; i++) s += `<circle cx="${rnd(0, W).toFixed(0)}" cy="${rnd(0, 560).toFixed(0)}" r="${rnd(.6, 2).toFixed(1)}" fill="#fff" opacity="${rnd(.35, 1).toFixed(2)}"/>`;
+$('#stars').innerHTML = s;
+
+/* the meadow, in three bands of depth */
+s = '';
+for (let i = 0; i < 120; i++) { const x = rnd(0, W), y = rnd(655, 740), r = rnd(4, 7.5); s += `<path d="${petals(5, r, r * .6, rnd(0, 72))}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)})" fill="${mix(pick(MED), '#ffe9ef', .45)}"/>`; }
+$('#farF').innerHTML = s;
+s = '';
+for (let i = 0; i < 90; i++) {
+  const x = rnd(0, W), y = rnd(745, 835), r = rnd(9, 16);
+  s += `<path d="M${x.toFixed(0)} ${(y + 34).toFixed(0)}Q${(x + rnd(-6, 6)).toFixed(0)} ${(y + 16).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)}" stroke="#4f8f4f" stroke-width="2" fill="none"/><path d="${petals(5, r, r * .62, rnd(0, 72))}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)})" fill="${pick(MED)}"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(r * .28).toFixed(1)}" fill="#ffd166"/>`;
+}
+$('#midF').innerHTML = s;
+s = '';
+let blades = '';
+for (let i = 0; i < 190; i++) {
+  const x = rnd(-20, W + 20), top = rnd(810, 905), m = (top + 1000) / 2;
+  blades += `M${(x - 6).toFixed(0)} 1000Q${(x + rnd(-18, 18)).toFixed(0)} ${m.toFixed(0)} ${(x + rnd(-28, 28)).toFixed(0)} ${top.toFixed(0)}Q${(x + 4).toFixed(0)} ${m.toFixed(0)} ${(x + 6).toFixed(0)} 1000Z`;
+}
+s += `<path d="${blades}" fill="#4a8a4f"/>`;
+const near = [];
+for (let i = 0; i < 44; i++) near.push([rnd(-20, W + 20), rnd(850, 995), rnd(26, 50)]);
+for (let i = 0; i < 16; i++) near.push([rnd(630, 970), rnd(842, 892), rnd(30, 46)]);
+near.sort((a, b) => a[1] - b[1]).forEach(([x, y, r]) => {
+  s += `<path d="M${x.toFixed(0)} 1000Q${(x + rnd(-14, 14)).toFixed(0)} ${((y + 1000) / 2).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)}" stroke="#2f6b40" stroke-width="4" fill="none"/>` +
+    `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${rnd(0, 90).toFixed(0)})">${bloom(r, 'gm' + Math.floor(rnd(0, MED.length)), rnd() < .6 ? 1 : 0)}</g>`;
+});
+$('#nearF').innerHTML = s;
+
+/* fireflies */
+s = '';
+for (let i = 0; i < 26; i++) s += `<circle class="fly" cx="${rnd(150, 1450).toFixed(0)}" cy="${rnd(520, 900).toFixed(0)}" r="${rnd(7, 13).toFixed(1)}" fill="url(#glow)" style="--x:${rnd(-40, 40).toFixed(0)}px;--y:${rnd(-50, 20).toFixed(0)}px;--d:${rnd(2.5, 5).toFixed(1)}s;animation-delay:-${rnd(0, 5).toFixed(1)}s"/>`;
+$('#flies').innerHTML = s;
+
+/* the curtain: big flowers that grow in from every edge, then part */
+/* it is built for the part of the scene this screen actually shows, so a phone
+   gets a curtain sized to its own edges and far fewer flowers to draw */
+const CF = [], cur = $('#curtain'), stage = $('#stage');
+let V = null;
+function visible() {
+  const w = stage.clientWidth || innerWidth, h = stage.clientHeight || innerHeight, a = w / h;
+  if (a < W / H) { const vw = H * a; return { x0: CX - vw / 2, x1: CX + vw / 2, y0: 0, y1: H, portrait: a < .9 }; }
+  const vh = W / a; return { x0: 0, x1: W, y0: (H - vh) / 2, y1: (H + vh) / 2, portrait: false };
+}
+function buildCurtain(v) {
+  seed = 4242;
+  CF.length = 0; cur.textContent = '';
+  const vw = v.x1 - v.x0, vh = v.y1 - v.y0, cols = Math.max(3, Math.round(vw / 178)), rows = Math.max(3, Math.round(vh / 165));
+  const sx = vw / cols, sy = vh / rows, base = Math.max(sx, sy * 1.08);
+  const vcx = (v.x0 + v.x1) / 2, vcy = (v.y0 + v.y1) / 2, half = Math.min(vw, vh) / 2, diag = Math.hypot(vw, vh) / 2;
+  for (let row = 0; row <= rows; row++) for (let c = 0; c <= cols; c++)
+    CF.push({ x: v.x0 + c * sx + (row % 2 ? sx / 2 : 0) + rnd(-.22, .22) * sx, y: v.y0 + row * sy + rnd(-.2, .2) * sy, r: rnd(.62, .86) * base });
+  CF.forEach(f => buildFlower(f, v, vcx, vcy, half, diag));
+}
+function buildFlower(f, v, vcx, vcy, half, diag) {
+  const m = Math.min(f.x - v.x0, v.x1 - f.x, f.y - v.y0, v.y1 - f.y);
+  let ex, ey;
+  if (m === v.y1 - f.y) { ex = f.x + rnd(-80, 80); ey = v.y1 + 90; }
+  else if (m === f.y - v.y0) { ex = f.x + rnd(-80, 80); ey = v.y0 - 90; }
+  else if (m === f.x - v.x0) { ex = v.x0 - 90; ey = f.y + rnd(-80, 80); }
+  else { ex = v.x1 + 90; ey = f.y + rnd(-80, 80); }
+  const dx = f.x - ex, dy = f.y - ey, len = Math.hypot(dx, dy) || 1, off = rnd(-90, 90);
+  const qx = (ex + f.x) / 2 - dy / len * off, qy = (ey + f.y) / 2 + dx / len * off;
+  const t = .55, lx = (1 - t) ** 2 * ex + 2 * (1 - t) * t * qx + t * t * f.x, ly = (1 - t) ** 2 * ey + 2 * (1 - t) * t * qy + t * t * f.y;
+  const tx = 2 * (1 - t) * (qx - ex) + 2 * t * (f.x - qx), ty = 2 * (1 - t) * (qy - ey) + 2 * t * (f.y - qy);
+  const dc = Math.hypot(f.x - vcx, f.y - vcy);
+  Object.assign(f, {
+    e: clamp(m / half), d: clamp(dc / diag),
+    ux: dc > 1 ? (f.x - vcx) / dc : 0, uy: dc > 1 ? (f.y - vcy) / dc : -1,
+    far: rnd(950, 1350), rot: rnd(0, 360), spin: rnd(-70, 70), tw: rnd(-25, 25),
+    lx, ly, la: Math.atan2(ty, tx) * 180 / Math.PI + (rnd() < .5 ? -55 : 55), ls: f.r / 105
+  });
+  const g = document.createElementNS(NS, 'g');
+  g.innerHTML = `<path d="M${ex.toFixed(0)} ${ey.toFixed(0)}Q${qx.toFixed(0)} ${qy.toFixed(0)} ${f.x.toFixed(0)} ${f.y.toFixed(0)}" fill="none" stroke="#2f6b40" stroke-width="${(f.r / 13).toFixed(1)}" stroke-linecap="round"/>` +
+    `<path d="M0 0C12 -18 44 -22 64 -2C42 12 16 12 0 0Z" fill="url(#leaf)" transform="scale(0)"/>` +
+    `<g transform="scale(0)">${bloom(f.r, 'gc' + Math.floor(rnd(0, CUR.length)), rnd() < .7 ? 1 : 0)}</g>`;
+  cur.appendChild(g);
+  f.g = g; f.st = g.children[0]; f.lf = g.children[1]; f.bl = g.children[2];
+  f.L = f.st.getTotalLength();
+  f.st.style.strokeDasharray = f.L;
+  f.st.style.strokeDashoffset = f.L;
+}
+
+/* the light, from night to morning to sunset */
+const SKY = [
+  [[0, '#0d1630'], [.38, '#0d1630'], [.52, '#f4a7b9'], [.74, '#f2b0c6'], [1, '#22305c']],
+  [[0, '#1f2f55'], [.38, '#1f2f55'], [.52, '#ffd1c8'], [.74, '#ffd2bf'], [1, '#d0708a']],
+  [[0, '#8a5a78'], [.38, '#8a5a78'], [.52, '#fff0d9'], [.74, '#ffe6c4'], [1, '#ffb38a']]
+];
+const stops = [$('#s0'), $('#s1'), $('#s2')];
+const NIGHT = [[0, 1], [.38, 1], [.52, 0], [.74, 0], [1, .5]];
+const SUNY = [[0, 820], [.4, 780], [.56, 330], [.74, 300], [1, 660]];
+const sun = $('#sun'), shade = $('#shade'), stars = $('#stars'), clouds = $('#clouds'), flies = $('#flies'), bud = $('#bud'), world = $('#world'), girl = $('#girl'), cake = $('#cake');
+
+function render(p) {
+  stops.forEach((el, i) => el.setAttribute('stop-color', col(p, SKY[i])));
+  const n = num(p, NIGHT);
+  shade.setAttribute('opacity', (n * .62).toFixed(3));
+  stars.setAttribute('opacity', clamp(n * 1.2).toFixed(3));
+  clouds.setAttribute('opacity', (1 - n).toFixed(3));
+  sun.setAttribute('cy', num(p, SUNY).toFixed(1));
+  flies.setAttribute('opacity', clamp((p - .8) / .12).toFixed(3));
+  bud.setAttribute('opacity', (1 - clamp(p / .07)).toFixed(3));
+  /* she stays hidden until the flowers have closed over the screen */
+  girl.setAttribute('opacity', clamp((p - .34) / .04).toFixed(3));
+  cake.setAttribute('opacity', clamp((p - .8) / .08).toFixed(3));
+  const z = 1 + (V.portrait ? .1 : .2) * ease(clamp((p - .58) / .34)), dy = V.portrait ? 70 : 0;
+  world.setAttribute('transform', `translate(${(800 * (1 - z)).toFixed(1)} ${(620 * (1 - z) + dy).toFixed(1)}) scale(${z.toFixed(4)})`);
+  for (const f of CF) {
+    const q = ease(clamp((p - (.4 + f.d * .07)) / .13));
+    if (q >= 1) { f.g.style.display = 'none'; continue; }
+    f.g.style.display = '';
+    const gs = ease(clamp((p - (.05 + f.e * .22)) / .1));
+    f.st.style.strokeDashoffset = (f.L * (1 - gs)).toFixed(1);
+    const b = clamp((gs - .35) / .65), bs = b ? back(b) : 0;
+    f.bl.setAttribute('transform', `translate(${f.x.toFixed(0)} ${f.y.toFixed(0)}) rotate(${(f.rot + f.spin * (1 - b) + f.tw * q).toFixed(1)}) scale(${(bs * (1 + q * .35)).toFixed(3)})`);
+    const ls = clamp((gs - .45) / .35) * f.ls;
+    f.lf.setAttribute('transform', `translate(${f.lx.toFixed(0)} ${f.ly.toFixed(0)}) rotate(${f.la.toFixed(0)}) scale(${ls.toFixed(3)})`);
+    f.g.setAttribute('transform', q ? `translate(${(f.ux * f.far * q).toFixed(1)} ${(f.uy * f.far * q).toFixed(1)})` : 'translate(0 0)');
+  }
+  document.body.dataset.tone = p > .47 && p < .8 ? 'dark' : 'light';
+}
+
+/* drifting petals, once the garden is open */
+const cv = $('#petals'), cx = cv.getContext('2d');
+let PW = 0, PH = 0;
+function size() {
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  PW = cv.clientWidth; PH = cv.clientHeight;
+  cv.width = PW * dpr; cv.height = PH * dpr;
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+const ro = new ResizeObserver(size);
+ro.observe(cv);
+const PC = ['#ffc2d1', '#ff8fab', '#f06595', '#fff0f3', '#ffd6a5', '#fcc2d7'];
+const P = Array.from({ length: 44 }, () => ({ x: Math.random(), y: Math.random(), s: 5 + Math.random() * 8, v: .5 + Math.random(), a: Math.random() * 6.28, w: Math.random() * 6.28, c: PC[Math.floor(Math.random() * PC.length)] }));
+function drawPetals(alpha, dt) {
+  cx.clearRect(0, 0, PW, PH);
+  if (alpha < .01) return;
+  cx.globalAlpha = alpha;
+  const count = PW < 600 ? 26 : P.length;
+  for (let i = 0; i < count; i++) {
+    const q = P[i];
+    q.w += .02 * dt; q.a += .025 * dt * q.v;
+    q.y += .0011 * q.v * dt;
+    q.x += (Math.sin(q.w) * .0007 - .0005) * dt;
+    if (q.y > 1.05) { q.y = -.05; q.x = Math.random() * 1.1; }
+    if (q.x < -.05) q.x = 1.05;
+    cx.save();
+    cx.translate(q.x * PW, q.y * PH);
+    cx.rotate(q.a);
+    cx.scale(1, .45 + .4 * Math.abs(Math.sin(q.w * 1.7)));
+    cx.fillStyle = q.c;
+    cx.beginPath();
+    cx.ellipse(0, 0, q.s, q.s * .6, 0, 0, 6.2832);
+    cx.fill();
+    cx.restore();
+  }
+}
+
+/* scroll drives everything, eased for a soft feel */
+const story = $('#story');
+const target = () => clamp((scrollY - story.offsetTop) / Math.max(1, story.offsetHeight - innerHeight));
+let cp = -1, last = performance.now();
+function frame(now) {
+  const dt = Math.min(50, now - last) / 16.7; last = now;
+  const t = target();
+  const np = reduce || cp < 0 ? t : cp + (t - cp) * Math.min(1, .09 * dt);
+  if (Math.abs(np - cp) > 1e-5) { cp = np; render(cp); }
+  if (!reduce) drawPetals(clamp((cp - .46) / .1), dt);
+  requestAnimationFrame(frame);
+}
+/* fit the scene to the screen, and refit when a phone turns or a window resizes */
+function fit() {
+  V = visible();
+  sun.setAttribute('cx', Math.min(1080, V.x1 - 110).toFixed(0));
+  buildCurtain(V);
+}
+let fitTimer = 0, lastW = 0, lastH = 0;
+const fitObs = new ResizeObserver(() => {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  /* a phone's address bar showing or hiding changes only the height a little: ignore that */
+  if (Math.abs(w - lastW) < 2 && Math.abs(h - lastH) < h * .15) return;
+  lastW = w; lastH = h;
+  clearTimeout(fitTimer);
+  fitTimer = setTimeout(() => { fit(); render(cp < 0 ? target() : cp); }, 120);
+});
+fit();
+lastW = stage.clientWidth; lastH = stage.clientHeight;
+fitObs.observe(stage);
+render(target());
+requestAnimationFrame(frame);
+
+/* story lines rise in as their chapter arrives */
+const chs = document.querySelectorAll('.ch');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { threshold: .3 });
+  chs.forEach(c => io.observe(c));
+} else chs.forEach(c => c.classList.add('in'));
+
+$('#again').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+/* her song: plays only after a tap, as browsers require. If the song file isn't
+   with the page, the button asks for it instead. */
+const song = $('#song'), mb = $('#music'), mlab = $('#mlab'), picker = $('#pick');
+let missing = false;
+const setUI = on => { mb.setAttribute('aria-pressed', on); mb.classList.toggle('on', on); mlab.textContent = missing ? 'Choose the song' : on ? 'Pause' : 'Play Tuu'; };
+async function play() {
+  try { song.volume = .85; await song.play(); setUI(true); }
+  catch (e) { if (e.name !== 'AbortError') { missing = true; setUI(false); } }
+}
+song.addEventListener('error', () => { missing = true; setUI(false); });
+mb.addEventListener('click', () => {
+  if (!song.paused) { song.pause(); setUI(false); return; }
+  if (missing) { picker.click(); return; }
+  play();
+});
+picker.addEventListener('change', () => {
+  const f = picker.files && picker.files[0];
+  if (!f) return;
+  song.src = URL.createObjectURL(f); missing = false; play();
+});
+$('#start').addEventListener('click', () => {
+  if (song.paused && !missing) play();
+  $('#begin').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+});
+
+/* the memories video appears only once a video file sits beside the page */
+const vid = $('#vid'), mem = $('#memories');
+vid.addEventListener('loadedmetadata', () => { mem.hidden = false; });
+if ('IntersectionObserver' in window) {
+  const vo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }), { threshold: .4 });
+  vo.observe(vid);
+}
+vid.addEventListener('click', () => {
+  vid.muted = !vid.muted;
+  if (!vid.muted && !song.paused) { song.pause(); setUI(false); }
+  vid.nextElementSibling.textContent = vid.muted ? 'Tap for sound' : 'Tap to mute';
+});
+}
+</script>
+</body>
+</html>
