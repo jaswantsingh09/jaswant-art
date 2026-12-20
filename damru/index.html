@@ -36,10 +36,11 @@ body[data-tone=dark] .nav{color:var(--ink)}
 .ch[data-pos=right]{justify-content:flex-end}
 .card{position:relative;isolation:isolate;max-width:31rem;padding:28px 30px;opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .in .card{opacity:1;transform:none}
-.card::before{content:"";position:absolute;inset:-48px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(13,22,48,.6),rgba(13,22,48,0))}
-.dark .card{color:var(--ink)}
-.dark .card::before{background:radial-gradient(closest-side,rgba(255,244,240,.82),rgba(255,244,240,0))}
-.light .card{text-shadow:0 1px 22px rgba(13,22,48,.6)}
+/* every passage sits on its own panel, so it reads over white daisies or bright sky */
+.card{border-radius:24px;box-shadow:0 14px 40px rgba(13,22,48,.22)}
+.light .card{background:rgba(13,22,48,.8);color:#fff}
+.dark .card{background:rgba(255,247,244,.93);color:var(--ink)}
+#top .card{background:none;box-shadow:none;text-shadow:0 1px 18px rgba(13,22,48,.7)}
 
 h1,h2{font-family:Fraunces,Georgia,serif;font-weight:300;line-height:1.05;margin:0 0 .3em;letter-spacing:-.02em}
 h1{font-size:clamp(46px,8.4vw,104px);font-style:italic}
@@ -102,8 +103,10 @@ cite{display:block;margin-top:12px;font:400 15px/1.4 Jost,system-ui,sans-serif;f
 @media(max-width:700px){
   .ch{padding:80px 18px 40px}
   .ch[data-pos=left],.ch[data-pos=right]{justify-content:center;align-items:flex-start;text-align:center}
-  .card{padding:16px 10px}
-  .card::before{inset:-26px -18px}
+  .card{padding:20px 20px}
+  .end h2{font-size:28px}
+  .end .say{font-size:19px}
+  .sign{margin-top:14px;font-size:21px}
   .say{font-size:clamp(20px,5.6vw,24px)}
   h2{font-size:clamp(28px,8vw,36px)}
   .sub{font-size:17px}
