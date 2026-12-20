@@ -173,7 +173,8 @@ body[data-tone=dark] .nav::after{opacity:1}
         <g id="girl" opacity="0">
           <circle cx="800" cy="560" r="300" fill="url(#halo)"/>
           <ellipse cx="800" cy="862" rx="150" ry="18" fill="#2a4a2e" opacity=".2"/>
-          <image href="ritika.webp" x="711" y="300" width="179" height="600" preserveAspectRatio="xMidYMax meet"/>
+          <image id="her1" href="ritika.webp" x="711" y="300" width="179" height="600" preserveAspectRatio="xMidYMax meet"/>
+          <image id="her2" href="ritika-silly.webp" x="697" y="300" width="207" height="600" preserveAspectRatio="xMidYMax meet" opacity="0"/>
         </g>
 
         <path d="M0 860C300 832 600 842 800 852C1050 864 1300 830 1600 850V1000H0Z" fill="url(#nearH)"/>
@@ -416,7 +417,7 @@ const SKY = [
 const stops = [$('#s0'), $('#s1'), $('#s2')];
 const NIGHT = [[0, 1], [.38, 1], [.52, 0], [.74, 0], [1, .5]];
 const SUNY = [[0, 820], [.4, 780], [.56, 330], [.74, 300], [1, 660]];
-const sun = $('#sun'), shade = $('#shade'), stars = $('#stars'), clouds = $('#clouds'), flies = $('#flies'), bud = $('#bud'), world = $('#world'), girl = $('#girl'), cake = $('#cake');
+const sun = $('#sun'), shade = $('#shade'), stars = $('#stars'), clouds = $('#clouds'), flies = $('#flies'), bud = $('#bud'), world = $('#world'), girl = $('#girl'), cake = $('#cake'), her1 = $('#her1'), her2 = $('#her2');
 
 function render(p) {
   stops.forEach((el, i) => el.setAttribute('stop-color', col(p, SKY[i])));
@@ -430,6 +431,10 @@ function render(p) {
   /* she stays hidden until the flowers have closed over the screen */
   girl.setAttribute('opacity', clamp((p - .34) / .04).toFixed(3));
   cake.setAttribute('opacity', clamp((p - .8) / .08).toFixed(3));
+  /* her silly side arrives with the cake-and-naps line */
+  const silly = ease(clamp((p - .74) / .06));
+  her2.setAttribute('opacity', silly.toFixed(3));
+  her1.setAttribute('opacity', (1 - silly).toFixed(3));
   const z = 1 + (V.portrait ? .1 : .2) * ease(clamp((p - .58) / .34)), dy = V.portrait ? 70 : 0;
   world.setAttribute('transform', `translate(${(800 * (1 - z)).toFixed(1)} ${(620 * (1 - z) + dy).toFixed(1)}) scale(${z.toFixed(4)})`);
   for (const f of CF) {
@@ -553,14 +558,17 @@ $('#start').addEventListener('click', () => {
 
 /* the memories video appears only once a video file sits beside the page */
 const vid = $('#vid'), mem = $('#memories');
-vid.addEventListener('loadedmetadata', () => { mem.hidden = false; });
+const showMem = () => { mem.hidden = false; };
+if (vid.readyState >= 1) showMem(); else vid.addEventListener('loadedmetadata', showMem);
 if ('IntersectionObserver' in window) {
   const vo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }), { threshold: .4 });
   vo.observe(vid);
 }
+let songWasOn = false;
 vid.addEventListener('click', () => {
   vid.muted = !vid.muted;
-  if (!vid.muted && !song.paused) { song.pause(); setUI(false); }
+  if (!vid.muted && !song.paused) { songWasOn = true; song.pause(); setUI(false); }
+  else if (vid.muted && songWasOn) { songWasOn = false; play(); }
   vid.nextElementSibling.textContent = vid.muted ? 'Tap for sound' : 'Tap to mute';
 });
 }
