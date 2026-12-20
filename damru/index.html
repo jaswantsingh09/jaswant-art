@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Happy birthday, Ritika</title>
-<meta name="claude:search" content="A birthday scroll story for Ritika, nicknamed Damru. As you scroll, flowers grow in from every edge of a midnight sky until they fill the screen, then part like a curtain to reveal a sunlit garden where her cartoon portrait stands among the blooms. Short birthday lines follow her love of flowers, good food and sleep, ending at sunset with a cake, fireflies and her song playing. It works like an animated birthday card or storybook landing page.">
+<meta name="claude:search" content="A birthday scroll story for Ritika, nicknamed Damru. As you scroll, flowers grow in from every edge of a midnight sky until they fill the screen, then part like a curtain to reveal a sunlit garden where her cartoon portrait stands among the blooms. Wild daisies, her favourite flower, fill the garden. Each scene carries a line of classic poetry, from Tagore, Wordsworth, Byron, Shakespeare and Keats, ending at sunset with a cake, fireflies, her song and a short video. It works like an animated birthday card or storybook landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@ body[data-tone=dark] .nav{color:var(--ink)}
 .ch{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px max(6vw,16px) 64px}
 .ch[data-pos=center]{justify-content:center;text-align:center}
 .ch[data-pos=right]{justify-content:flex-end}
-.card{position:relative;isolation:isolate;max-width:31rem;padding:28px 30px;opacity:0;transform:translateY(34px);transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.card{position:relative;isolation:isolate;max-width:31rem;padding:28px 30px;opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .in .card{opacity:1;transform:none}
 .card::before{content:"";position:absolute;inset:-48px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(13,22,48,.6),rgba(13,22,48,0))}
 .dark .card{color:var(--ink)}
@@ -64,6 +64,10 @@ footer small{color:#9aa3c4;font-size:13px}
 body[data-tone=dark] .nav::before{opacity:0}
 body[data-tone=dark] .nav::after{opacity:1}
 .for{margin:0 0 14px;font-size:16px;opacity:.9}
+blockquote{margin:0}
+blockquote.next{margin-top:26px}
+cite{display:block;margin-top:12px;font:400 15px/1.4 Jost,system-ui,sans-serif;font-style:normal;opacity:.8}
+.card h2+blockquote{margin-top:10px}
 .card .again{margin-top:24px}
 
 .music{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:6;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font:500 15px Jost,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 26px rgba(13,22,48,.28)}
@@ -220,36 +224,38 @@ body[data-tone=dark] .nav::after{opacity:1}
       <div class="card">
         <p class="for">For Damru, on her birthday</p>
         <h1>Happy birthday, Ritika</h1>
-        <p class="sub">A little story that blooms as you scroll.</p>
         <button class="again" id="start" type="button">Play her song and begin</button>
         <div class="hint">Scroll slowly<i></i></div>
       </div>
     </section>
     <section class="ch light" id="begin" data-pos="left">
-      <div class="card"><p class="say">Every garden starts in the dark. This one began with a single seed, planted for someone who deserves a whole world of flowers.</p></div>
+      <div class="card"><blockquote><p class="say">Every child comes with the message that God is not yet discouraged of man.</p><cite>Rabindranath Tagore, Stray Birds</cite></blockquote></div>
     </section>
     <section class="ch light" data-pos="right">
-      <div class="card"><p class="say">Then the flowers came, one brave stem at a time, racing each other to be the first to wish her happy birthday.</p></div>
+      <div class="card"><blockquote><p class="say">When all at once I saw a crowd,<br>A host, of golden daffodils;<br>Beside the lake, beneath the trees,<br>Fluttering and dancing in the breeze.</p><cite>William Wordsworth</cite></blockquote></div>
     </section>
     <section class="ch light" data-pos="center">
-      <div class="card"><p class="say">Hold still, Damru. Something is opening.</p></div>
+      <div class="card"><blockquote><p class="say">She walks in beauty, like the night<br>Of cloudless climes and starry skies;<br>And all that&rsquo;s best of dark and bright<br>Meet in her aspect and her eyes.</p><cite>Lord Byron</cite></blockquote></div>
     </section>
     <section class="ch dark" id="garden" data-pos="left">
       <div class="card">
-        <h2>And in the middle of it all, there you are.</h2>
-        <p class="sub">Ritika. The flower lover. More beautiful than every bloom in this garden, and every one of them knows it.</p>
+        <h2>Ritika</h2>
+        <blockquote><p class="say">Shall I compare thee to a summer&rsquo;s day?<br>Thou art more lovely and more temperate.</p><cite>William Shakespeare, Sonnet 18</cite></blockquote>
       </div>
     </section>
     <section class="ch dark" data-pos="right">
-      <div class="card"><p class="say">You love good food, long sleeps and every flower that ever leaned toward the sun. Today, the sun leans toward you.</p></div>
+      <div class="card"><blockquote><p class="say">A thing of beauty is a joy for ever:<br>Its loveliness increases; it will never<br>Pass into nothingness.</p><cite>John Keats, Endymion</cite></blockquote></div>
     </section>
     <section class="ch light" data-pos="left">
-      <div class="card"><p class="say">So eat the best cake, sleep in as long as you like, and let today be soft and slow and entirely yours.</p></div>
+      <div class="card">
+        <blockquote><p class="say">There is no love sincerer than the love of food.</p><cite>George Bernard Shaw</cite></blockquote>
+        <blockquote class="next"><p class="say">Sleep that knits up the ravell&rsquo;d sleave of care&hellip;<br>Chief nourisher in life&rsquo;s feast.</p><cite>William Shakespeare, Macbeth</cite></blockquote>
+      </div>
     </section>
     <section class="ch light end" data-pos="left">
       <div class="card">
         <h2>Happy birthday, Damru.</h2>
-        <p class="sub">May this year bloom for you, petal by petal.</p>
+        <blockquote><p class="say">Let life be beautiful like summer flowers.</p><cite>Rabindranath Tagore</cite></blockquote>
         <button class="again" id="again" type="button">Back to the seed</button>
       </div>
     </section>
@@ -267,7 +273,7 @@ body[data-tone=dark] .nav::after{opacity:1}
 <footer>
   <div>
     <a class="mark" href="#top" style="color:#fff">Damru</a>
-    <p>Made for Ritika, on her birthday. With love, and a lot of flowers.</p>
+    <p>For Ritika, on her birthday.</p>
   </div>
 </footer>
 
@@ -314,10 +320,14 @@ const CUR = ['#d6336c', '#f06595', '#ff8fab', '#ffc2d1', '#c77dff', '#ffb38a', '
 const MED = ['#e2557a', '#f7a8c0', '#ffb38a', '#b48ee0', '#fff3f5', '#ffd166', '#ff8fab'];
 const defs = $('#scene defs');
 const grad = (id, c) => `<radialGradient id="${id}"><stop offset="0" stop-color="${mix(c, '#4a0d2a', .5)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${mix(c, '#ffffff', .45)}"/></radialGradient>`;
-defs.insertAdjacentHTML('beforeend', CUR.map((c, i) => grad('gc' + i, c)).join('') + MED.map((c, i) => grad('gm' + i, c)).join(''));
+defs.insertAdjacentHTML('beforeend', CUR.map((c, i) => grad('gc' + i, c)).join('') + MED.map((c, i) => grad('gm' + i, c)).join('') +
+  '<radialGradient id="gd0"><stop offset="0" stop-color="#e9cfd6"/><stop offset=".45" stop-color="#fffafa"/><stop offset="1" stop-color="#ffffff"/></radialGradient>' +
+  '<radialGradient id="gd1"><stop offset="0" stop-color="#ead2d9"/><stop offset=".55" stop-color="#ffffff"/><stop offset=".85" stop-color="#ffd9e3"/><stop offset="1" stop-color="#f59ab4"/></radialGradient>');
+/* her favourite: the wild daisy, white or pink-tipped */
+const daisy = () => rnd() < .6 ? 'gd0' : 'gd1';
 
 function bloom(r, g, kind) {
-  const L = kind ? [[8, r, r * .62, 0], [8, r * .72, r * .5, 22], [6, r * .46, r * .36, 8]] : [[16, r, r * .17, 0], [16, r * .78, r * .15, 11]];
+  const L = kind ? [[8, r, r * .62, 0], [8, r * .72, r * .5, 22], [6, r * .46, r * .36, 8]] : [[18, r, r * .19, 0], [18, r * .8, r * .16, 10]];
   return `<circle cx="${(r * .1).toFixed(1)}" cy="${(r * .12).toFixed(1)}" r="${(r * .9).toFixed(1)}" fill="#0a0f22" opacity=".3"/>` +
     L.map(([n, l, w, o]) => `<path d="${petals(n, l, w, o)}" fill="url(#${g})" stroke="#4a0d2a" stroke-opacity=".2" stroke-width="1.4"/>`).join('') +
     `<circle r="${(r * (kind ? .13 : .2)).toFixed(1)}" fill="url(#ctr)"/>`;
@@ -335,7 +345,7 @@ $('#farF').innerHTML = s;
 s = '';
 for (let i = 0; i < 90; i++) {
   const x = rnd(0, W), y = rnd(745, 835), r = rnd(9, 16);
-  s += `<path d="M${x.toFixed(0)} ${(y + 34).toFixed(0)}Q${(x + rnd(-6, 6)).toFixed(0)} ${(y + 16).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)}" stroke="#4f8f4f" stroke-width="2" fill="none"/><path d="${petals(5, r, r * .62, rnd(0, 72))}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)})" fill="${pick(MED)}"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(r * .28).toFixed(1)}" fill="#ffd166"/>`;
+  s += `<path d="M${x.toFixed(0)} ${(y + 34).toFixed(0)}Q${(x + rnd(-6, 6)).toFixed(0)} ${(y + 16).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)}" stroke="#4f8f4f" stroke-width="2" fill="none"/><path d="${petals(12, r, r * .24, rnd(0, 30))}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)})" fill="${rnd() < .65 ? '#ffffff' : pick(MED)}"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(r * .28).toFixed(1)}" fill="#ffd166"/>`;
 }
 $('#midF').innerHTML = s;
 s = '';
@@ -350,7 +360,7 @@ for (let i = 0; i < 44; i++) near.push([rnd(-20, W + 20), rnd(850, 995), rnd(26,
 for (let i = 0; i < 16; i++) near.push([rnd(630, 970), rnd(842, 892), rnd(30, 46)]);
 near.sort((a, b) => a[1] - b[1]).forEach(([x, y, r]) => {
   s += `<path d="M${x.toFixed(0)} 1000Q${(x + rnd(-14, 14)).toFixed(0)} ${((y + 1000) / 2).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)}" stroke="#2f6b40" stroke-width="4" fill="none"/>` +
-    `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${rnd(0, 90).toFixed(0)})">${bloom(r, 'gm' + Math.floor(rnd(0, MED.length)), rnd() < .6 ? 1 : 0)}</g>`;
+    `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${rnd(0, 90).toFixed(0)})">${rnd() < .7 ? bloom(r, daisy(), 0) : bloom(r, 'gm' + Math.floor(rnd(0, MED.length)), 1)}</g>`;
 });
 $('#nearF').innerHTML = s;
 
@@ -400,7 +410,7 @@ function buildFlower(f, v, vcx, vcy, half, diag) {
   const g = document.createElementNS(NS, 'g');
   g.innerHTML = `<path d="M${ex.toFixed(0)} ${ey.toFixed(0)}Q${qx.toFixed(0)} ${qy.toFixed(0)} ${f.x.toFixed(0)} ${f.y.toFixed(0)}" fill="none" stroke="#2f6b40" stroke-width="${(f.r / 13).toFixed(1)}" stroke-linecap="round"/>` +
     `<path d="M0 0C12 -18 44 -22 64 -2C42 12 16 12 0 0Z" fill="url(#leaf)" transform="scale(0)"/>` +
-    `<g transform="scale(0)">${bloom(f.r, 'gc' + Math.floor(rnd(0, CUR.length)), rnd() < .7 ? 1 : 0)}</g>`;
+    `<g transform="scale(0)">${rnd() < .7 ? bloom(f.r, daisy(), 0) : bloom(f.r, 'gc' + Math.floor(rnd(0, CUR.length)), 1)}</g>`;
   cur.appendChild(g);
   f.g = g; f.st = g.children[0]; f.lf = g.children[1]; f.bl = g.children[2];
   f.L = f.st.getTotalLength();
@@ -525,7 +535,7 @@ requestAnimationFrame(frame);
 /* story lines rise in as their chapter arrives */
 const chs = document.querySelectorAll('.ch');
 if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { threshold: .3 });
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { threshold: .3, rootMargin: '-90px 0px -8% 0px' });
   chs.forEach(c => io.observe(c));
 } else chs.forEach(c => c.classList.add('in'));
 
