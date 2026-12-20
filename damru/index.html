@@ -87,7 +87,7 @@ cite{display:block;margin-top:12px;font:400 15px/1.4 Jost,system-ui,sans-serif;f
 #memories{background:linear-gradient(#22305c,var(--night));padding:72px max(6vw,16px);text-align:center;position:relative;z-index:2}
 #memories h2{margin-bottom:28px}
 .polaroid{display:inline-block;margin:0;padding:12px 12px 0;background:#fff;border-radius:6px;transform:rotate(-1.5deg);box-shadow:0 24px 60px rgba(0,0,0,.4);max-width:min(100%,420px)}
-.polaroid video{display:block;width:100%;max-height:70vh;border-radius:3px;background:#000;cursor:pointer}
+.polaroid video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;max-height:70vh;border-radius:3px;background:#000;cursor:pointer}
 .polaroid figcaption{font:italic 400 18px/1 Fraunces,Georgia,serif;color:var(--ink);padding:14px 0 16px}
 
 .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
@@ -278,10 +278,10 @@ cite{display:block;margin-top:12px;font:400 15px/1.4 Jost,system-ui,sans-serif;f
   </div>
 </main>
 
-<section id="memories" hidden>
+<section id="memories">
   <h2>A few moments of you</h2>
   <figure class="polaroid">
-    <video id="vid" src="ritika.mp4" playsinline muted loop preload="metadata"></video>
+    <video id="vid" src="ritika.mp4" poster="ritika-poster.webp" playsinline webkit-playsinline muted autoplay loop preload="auto"></video>
     <figcaption>Tap for sound</figcaption>
   </figure>
 </section>
@@ -588,14 +588,15 @@ $('#start').addEventListener('click', () => {
 
 /* the memories video appears only once a video file sits beside the page */
 const vid = $('#vid'), mem = $('#memories');
-const showMem = () => { mem.hidden = false; };
-if (vid.readyState >= 1) showMem(); else vid.addEventListener('loadedmetadata', showMem);
+vid.muted = true;
+vid.addEventListener('error', () => { mem.hidden = true; });
 if ('IntersectionObserver' in window) {
   const vo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }), { threshold: .4 });
   vo.observe(vid);
 }
 let songWasOn = false;
 vid.addEventListener('click', () => {
+  if (vid.paused) { vid.play().catch(() => {}); if (vid.muted) return; }
   vid.muted = !vid.muted;
   if (!vid.muted && !song.paused) { songWasOn = true; song.pause(); setUI(false); }
   else if (vid.muted && songWasOn) { songWasOn = false; play(); }
